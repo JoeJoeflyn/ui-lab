@@ -26,16 +26,10 @@ import {
 export type HoverMode = EffectSlug;
 export type EntranceMode = keyof typeof ENTRANCE_EFFECT_IDS;
 
-export type Falloff = "gaussian" | "linear" | "smoothstep" | "manhattan" | "chebyshev";
-
 export interface ParticleTextProps {
   text: string;
   /** Particle count — higher = denser text. Default 8000. */
   particleCount?: number;
-  /** Font size for sampling (px on the offscreen canvas). Default 120. */
-  fontSize?: number;
-  /** Font weight. Default "bold". */
-  weight?: number | string;
   /** Base particle color [r, g, b] 0..1. Default [0.45, 0.7, 0.84] (soft blue). */
   color?: [number, number, number];
   /** Glow color when hovered. Default [1.0, 0.3, 0.6] (magenta). */
@@ -46,18 +40,12 @@ export interface ParticleTextProps {
   entranceMode?: EntranceMode;
   /** Enable the entrance animation. Default true. */
   entrance?: boolean;
-  /** Entrance duration in ms. Default 1500. */
-  entranceDuration?: number;
   /** Loop the entrance animation (gallery cards). Default false. */
   entranceLoop?: boolean;
   /** Cursor influence radius in world units. Default 120. */
   cursorRadius?: number;
-  /** Falloff curve (currently unused in shader — reserved for future). */
-  falloff?: Falloff;
   /** Opacity 0..1. Default 0.85. */
   opacity?: number;
-  /** Fill parent container height. Default true. */
-  fillContainer?: boolean;
   /** Auto-rotate / idle animation when not hovered. Default false. */
   idleAnimation?: boolean;
   /** Compact mode — smaller particles, fewer count. For mini cards. */
@@ -69,19 +57,14 @@ export interface ParticleTextProps {
 export function ParticleText({
   text,
   particleCount,
-  fontSize = 120,
-  weight = "bold",
   color = [0.45, 0.7, 0.84],
   glowColor = [1.0, 0.3, 0.6],
   hoverMode = "dissolve",
   entranceMode,
   entrance = true,
-  entranceDuration = 1500,
   entranceLoop = false,
   cursorRadius = 120,
-  falloff = "gaussian",
   opacity = 0.85,
-  fillContainer = true,
   idleAnimation = false,
   compact = false,
   paused = false,
@@ -105,8 +88,8 @@ export function ParticleText({
     const { positions } = sampleTextToParticles({
       text,
       count,
-      fontSize: compact ? fontSize * 0.6 : fontSize,
-      weight,
+      fontSize: compact ? 72 : 120,
+      weight: "bold",
       width,
       height,
     });
@@ -248,9 +231,9 @@ export function ParticleText({
       // Entrance progress (linear 0..1; per-effect easing happens in shader)
       if (entranceEnabled) {
         const e = performance.now() - entranceStartRef.value;
-        const prog = Math.min(e / entranceDuration, 1);
+        const prog = Math.min(e / 1500, 1);
         material.uniforms.uProgress.value = prog;
-        if (entranceLoop && e > entranceDuration + entranceHoldMs) {
+        if (entranceLoop && e > 1500 + entranceHoldMs) {
           entranceStartRef.value = performance.now();
         }
       }
@@ -303,17 +286,12 @@ export function ParticleText({
   }, [
     text,
     particleCount,
-    fontSize,
-    weight,
     hoverMode,
     entranceMode,
     entrance,
-    entranceDuration,
     entranceLoop,
     cursorRadius,
-    falloff,
     opacity,
-    fillContainer,
     idleAnimation,
     compact,
   ]);
@@ -321,11 +299,10 @@ export function ParticleText({
   return (
     <div
       ref={containerRef}
-      style={{ width: "100%", height: fillContainer ? "100%" : compact ? 120 : 400 }}
+      style={{ width: "100%", height: "100%" }}
       data-hover-mode={hoverMode}
       data-entrance-mode={entranceMode ?? ""}
       data-cursor-radius={cursorRadius}
-      data-falloff={falloff}
     />
   );
 }

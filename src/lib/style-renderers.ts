@@ -4,14 +4,18 @@ import {
   type ContainFrame,
 } from "@/lib/style-renderer-utils";
 import {
-  renderClusteredNoise,
   renderEightBit,
-  renderHalftone,
   renderOneBit,
-  renderPatternFill,
   renderSixteenBit,
+} from "@/lib/style-renderers-bit";
+import {
+  renderClusteredNoise,
+  renderHalftone,
+  renderPatternFill,
   renderStippling,
-} from "@/lib/style-renderers-graphic";
+} from "@/lib/style-renderers-print";
+import { renderEmbossedPlate } from "@/lib/style-renderers-relief";
+import { renderThreeDPainting } from "@/lib/style-renderers-sculptural";
 import {
   renderAscii,
   renderDither,
@@ -29,6 +33,8 @@ export type CanvasVisualStyle =
   | "onebit"
   | "eightbit"
   | "sixteenbit"
+  | "threedpainting"
+  | "embossedplate"
   | "dither"
   | "halftone"
   | "patternfill"
@@ -61,6 +67,12 @@ export function renderArtworkStyle(
       return;
     case "sixteenbit":
       renderSixteenBit(ctx, image, frame);
+      return;
+    case "threedpainting":
+      renderThreeDPainting(ctx, image, frame);
+      return;
+    case "embossedplate":
+      renderEmbossedPlate(ctx, image, frame);
       return;
     case "dither":
       renderDither(ctx, image, frame);

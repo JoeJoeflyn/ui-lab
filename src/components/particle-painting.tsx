@@ -5,16 +5,6 @@ import * as THREE from "three";
 import type { Artwork } from "@/lib/artworks";
 
 /* ──────────────────────────────────────────────────────────────
- * createGLRenderer — create a THREE WebGLRenderer on a canvas.
- *
- * THREE.js registers webglcontextrestored on the canvas during
- * construction. If the constructor throws (context limit), the
- * listener is orphaned. By creating the canvas imperatively and
- * removing it in cleanup, the element + its listeners are GC'd.
- * ────────────────────────────────────────────────────────────── */
-// ponytail: createGLRenderer was unused — inline try/catch in useEffect instead
-
-/* ──────────────────────────────────────────────────────────────
  * ParticlePainting — renders an artwork as GPU particles
  *
  * Three.js with a single Points draw call (fast):
@@ -46,7 +36,6 @@ export function ParticlePainting({
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const [loaded, setLoaded] = useState(false);
   const [inView, setInView] = useState(false);
   const sceneRef = useRef<{
     scene: THREE.Scene;
@@ -213,7 +202,6 @@ export function ParticlePainting({
           antialias: false,
         });
       } catch {
-        setLoaded(true);
         return;
       }
       renderer.setSize(w, h, false);
@@ -240,7 +228,6 @@ export function ParticlePainting({
         count,
       };
       sceneRef.current = ctx;
-      setLoaded(true);
 
       // ponytail: stop animation loop on context loss — component will remount on scroll
       canvas.addEventListener("webglcontextlost", (e) => {
@@ -396,13 +383,6 @@ export function ParticlePainting({
       ref={containerRef}
       className={`relative overflow-hidden ${className}`}
     >
-      {!loaded && (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-[10px] uppercase tracking-widest text-gold/40">
-            Loading...
-          </span>
-        </div>
-      )}
     </div>
   );
 }

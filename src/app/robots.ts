@@ -10,14 +10,6 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         allow: "/",
         disallow: ["/.planning/", "/.omo/"],
       },
-      {
-        userAgent: "GPTBot",
-        allow: "/",
-      },
-      {
-        userAgent: "Google-Extended",
-        allow: "/",
-      },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
     host: baseUrl,

@@ -52,6 +52,24 @@ export default function HomePage() {
           </p>
         </section>
 
+        {/* Promo video — cinematic showcase of the gallery */}
+        <section className="mb-16">
+          <div className="painting-frame relative overflow-hidden rounded-xl">
+            <div className="painting-glow" />
+            <video
+              className="block w-full"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/promo-poster.jpg"
+            >
+              <source src="/promo.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </section>
+
         <HomeSections
           hoverGrouped={hoverGrouped}
           hoverCategories={hoverCategories}

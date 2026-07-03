@@ -5,10 +5,13 @@ import { ArtworkExhibit } from "@/components/artwork-exhibit";
 import { ArtworkHero } from "@/components/artwork-hero";
 import { AntText } from "@/components/ant-text";
 import { FooterAntPainting } from "@/components/footer-ant-painting";
+import { SpinningLogo } from "@/components/spinning-logo";
 import { HomeSectionHeader } from "@/components/home-section-header";
 import {
   ENTRANCE_CATEGORIES,
   HOVER_CATEGORIES,
+  HOVER_EFFECTS,
+  ENTRANCE_EFFECTS,
   type Effect,
 } from "@/lib/effects";
 
@@ -141,17 +144,41 @@ export function HomeSections({
         <div className="border-t border-gold/20 bg-background px-8 py-8">
           <div className="mx-auto max-w-3xl text-center">
             <div className="mx-auto mb-4 flex items-center justify-center gap-3">
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" className="text-gold">
-                <circle cx="14" cy="14" r="12" stroke="currentColor" strokeWidth="1" opacity="0.4" />
-                <circle cx="14" cy="14" r="7" stroke="currentColor" strokeWidth="1" opacity="0.6" />
-                <circle cx="14" cy="14" r="2.5" fill="currentColor" />
-              </svg>
+              <SpinningLogo size={36} />
               <span
                 className="text-lg font-semibold text-gold"
                 style={{ fontFamily: "var(--font-heading), serif" }}
               >
                 UI Lab
               </span>
+            </div>
+
+            <div className="mx-auto mb-4 w-16 brushstroke-divider" />
+
+            <p
+              className="text-sm text-card-foreground"
+              style={{ fontFamily: "var(--font-heading), serif" }}
+            >
+              {HOVER_EFFECTS.length + ENTRANCE_EFFECTS.length} works in the collection
+            </p>
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-gold/50">
+              <span className="text-gold/70">
+                {HOVER_EFFECTS.filter((e) => e.implemented).length} live exhibits
+              </span>
+              <span className="mx-2 text-muted-foreground/30">·</span>
+              {ENTRANCE_EFFECTS.filter((e) => e.implemented).length} cinematic
+            </p>
+
+            <div className="mx-auto my-4 w-16 brushstroke-divider" />
+
+            <div className="flex flex-wrap items-center justify-center gap-4 font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground/40">
+              <a href="https://github.com/JoeJoeflyn/ui-lab" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-gold/60">
+                GitHub
+              </a>
+              <span className="text-muted-foreground/20">·</span>
+              <span>GLSL · Three.js · Next.js</span>
+              <span className="text-muted-foreground/20">·</span>
+              <span>Open Source</span>
             </div>
           </div>
         </div>

@@ -170,8 +170,6 @@ export const ENTRANCE_EFFECT_IDS = {
   "ink-spread": 74,
 } as const;
 
-export type EntranceEffectSlug = keyof typeof ENTRANCE_EFFECT_IDS;
-
 /** Vertex shader — shared preamble + effect dispatch. */
 export const VERTEX_SHADER = /* glsl */ `
   // position is provided by Three.js via geometry.setAttribute("position", …)

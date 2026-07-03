@@ -37,6 +37,7 @@ Raw values live in `src/app/globals.css` and should continue to be sourced from 
 - Backgrounds use layered radial gradients, never a flat fill alone.
 - Neon treatments should glow around the contained artwork, not crop or stretch it.
 - Analogue treatments like `Sketch` and `Cross-Stitch` may switch to light paper/cloth within the frame when that improves legibility.
+- Sculptural treatments like `Impasto Painting` and `3D Print Model` may lean on raised brush relief, image-derived depth, and print-layer striations when that keeps the source artwork readable.
 
 ## 4. Motion
 
@@ -63,6 +64,7 @@ Raw values live in `src/app/globals.css` and should continue to be sourced from 
 - All non-default preview styles should render inside a contain-fit image frame.
 - The preview must keep the artwork's native aspect ratio.
 - Stylization should stay legible on the default card size around `h-56` to `h-64`.
+- New sculptural styles should preserve the painting's face/subject read first, then add material cues after.
 
 ## 6. Accessibility
 

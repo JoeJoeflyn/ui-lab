@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { ARTWORKS } from "@/lib/artworks";
 import { ParticlePainting } from "@/components/particle-painting";
-import { StyleCanvas } from "@/components/style-canvas";
+import { StyleCanvas, preloadArtworkImages } from "@/components/style-canvas";
 import type { CanvasVisualStyle } from "@/lib/style-renderers";
 
 /* ──────────────────────────────────────────────────────────────
@@ -26,6 +26,8 @@ const STYLES: { value: VisualStyle; label: string }[] = [
   { value: "onebit", label: "1-Bit" },
   { value: "eightbit", label: "8-Bit" },
   { value: "sixteenbit", label: "16-Bit" },
+  { value: "threedpainting", label: "Impasto Painting" },
+  { value: "embossedplate", label: "Embossed Plate" },
   { value: "dither", label: "Bayer Dither" },
   { value: "halftone", label: "Halftone" },
   { value: "patternfill", label: "Pattern Fill" },
@@ -58,6 +60,11 @@ function getArtworkCopyCode(visualStyle: VisualStyle) {
 export function ArtworkExhibit() {
   const [style, setStyle] = useState<VisualStyle>("default");
 
+  // Preload all artwork images into cache on mount — no loading flash
+  useEffect(() => {
+    preloadArtworkImages(ARTWORKS.map((a) => a.imageUrl));
+  }, []);
+
   return (
     <section className="mb-16">
       {/* Style selector */}
@@ -67,7 +74,7 @@ export function ArtworkExhibit() {
           <button
             key={s.value}
             onClick={() => setStyle(s.value)}
-            className={`rounded-full border px-3 py-1 text-[10px] uppercase tracking-widest transition-colors ${style === s.value ? "border-gold text-gold bg-gold/5" : "border-gold/10 text-muted-foreground hover:border-gold/30 hover:text-foreground"}`}
+            className={`rounded-full border px-3 py-1 text-[10px] uppercase tracking-widest ${style === s.value ? "border-gold text-gold bg-gold/5" : "border-gold/10 text-muted-foreground hover:border-gold/30 hover:text-foreground"}`}
           >
             {s.label}
           </button>
@@ -184,7 +191,6 @@ function ArtworkCard({
                 alt={artwork.title}
                 className="absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ease-out"
                 style={{ opacity: particleVisible && particlesReady ? 0 : 1 }}
-                loading="lazy"
               />
               {particleMounted && (
                 <div

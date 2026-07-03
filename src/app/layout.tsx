@@ -5,6 +5,7 @@ import { getBaseUrl } from "@/lib/url";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { NavRail } from "@/components/nav-rail";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { AnimatedFavicon } from "@/components/animated-favicon";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -49,15 +50,6 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: baseUrl,
-      images: [
-        {
-          url: "/api/og",
-          width: 1200,
-          height: 630,
-          alt: "UI Lab — Gallery of GPU Shader Particle Effects",
-          type: "image/gif",
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -135,6 +127,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body className="antialiased">
         <TooltipProvider delayDuration={300}>
+          <AnimatedFavicon />
           <NavRail />
           {/* Theme toggle — fixed top-right */}
           <div className="fixed top-4 right-4 z-50">
