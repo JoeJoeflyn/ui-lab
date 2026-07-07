@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { NavRail } from "@/components/nav-rail";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AnimatedFavicon } from "@/components/animated-favicon";
+import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -133,7 +134,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="fixed top-4 right-4 z-50">
             <ThemeToggle />
           </div>
-          <div className="pt-14 md:pt-0 md:pl-6">{children}</div>
+          <div className="brushstroke-bg pt-14 md:pt-0 md:pl-6">
+            {children}
+            <SiteFooter />
+          </div>
         </TooltipProvider>
       </body>
     </html>

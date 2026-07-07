@@ -120,7 +120,7 @@ export function MyComponent() {
 }`;
 
   return (
-    <main className="relative min-h-screen brushstroke-bg">
+    <main className="relative min-h-screen">
       <div className="pointer-events-none fixed inset-0 swirl-overlay" />
       <div
         className="glow-orb bg-starry-blue"
@@ -139,14 +139,14 @@ export function MyComponent() {
 
         {/* Header — exhibit plaque */}
         <div className="mb-10">
-          <div className="mb-3 flex items-center gap-2">
-            <span className="plaque rounded px-2 py-0.5 font-mono text-[10px] uppercase text-gold/60">
+          <div className="mb-4 flex flex-wrap gap-2">
+            <span className="rounded-full border border-gold/20 bg-gold/5 px-3 py-0.5 font-mono text-[9px] uppercase tracking-wider text-gold/75">
               {effect.kind}
             </span>
-            <span className="plaque rounded px-2 py-0.5 font-mono text-[10px] text-starry-cyan/60">
+            <span className="rounded-full border border-starry-cyan/20 bg-starry-cyan/5 px-3 py-0.5 font-mono text-[9px] uppercase tracking-wider text-starry-cyan/75">
               {effect.category}
             </span>
-            <span className="plaque rounded px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+            <span className="rounded-full border border-white/10 bg-white/5 px-3 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
               {effect.specRef}
             </span>
           </div>
@@ -163,11 +163,10 @@ export function MyComponent() {
 
         {/* Live preview — the exhibit */}
         <section className="mb-12">
-          <div className="mb-4 flex items-center gap-4">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold/60">
+          <div className="mb-4 flex items-center justify-between border-b border-gold/10 pb-2">
+            <h2 className="font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-gold/60">
               The Exhibit
             </h2>
-            <div className="brushstroke-divider flex-1" />
           </div>
           <EffectPreview effect={effect} />
           {!effect.implemented && (
@@ -179,14 +178,13 @@ export function MyComponent() {
 
         {/* Technique — artist's notes */}
         <section className="mb-12">
-          <div className="mb-4 flex items-center gap-4">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold/60">
+          <div className="mb-4 flex items-center justify-between border-b border-gold/10 pb-2">
+            <h2 className="font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-gold/60">
               Technique
             </h2>
-            <div className="brushstroke-divider flex-1" />
           </div>
-          <div className="plaque rounded-lg p-4">
-            <p className="font-mono text-xs text-card-foreground/80">
+          <div className="rounded-xl border border-gold/15 bg-black/25 p-4 shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
+            <p className="font-mono text-xs text-card-foreground/80 leading-relaxed">
               {effect.technique}
             </p>
           </div>
@@ -194,30 +192,28 @@ export function MyComponent() {
 
         {/* Code example — the blueprint */}
         <section className="mb-12">
-          <div className="mb-4 flex items-center gap-4">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold/60">
+          <div className="mb-4 flex items-center justify-between border-b border-gold/10 pb-2">
+            <h2 className="font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-gold/60">
               Blueprint
             </h2>
-            <div className="brushstroke-divider flex-1" />
           </div>
           <CodeBlock code={codeExample} language="tsx" />
         </section>
 
         {/* How to use — installation + usage */}
         <section className="mb-12">
-          <div className="mb-4 flex items-center gap-4">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold/60">
+          <div className="mb-4 flex items-center justify-between border-b border-gold/10 pb-2">
+            <h2 className="font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-gold/60">
               How to Use
             </h2>
-            <div className="brushstroke-divider flex-1" />
           </div>
           <div className="space-y-4">
             <div>
-              <p className="mb-2 text-xs text-muted-foreground/60">1. Install dependencies</p>
+              <p className="mb-2 text-xs text-muted-foreground/60 font-mono uppercase tracking-wider">1. Install dependencies</p>
               <CodeBlock code={installCode} language="bash" />
             </div>
             <div>
-              <p className="mb-2 text-xs text-muted-foreground/60">2. Use in your component</p>
+              <p className="mb-2 text-xs text-muted-foreground/60 font-mono uppercase tracking-wider">2. Use in your component</p>
               <CodeBlock code={usageCode} language="tsx" />
             </div>
           </div>
@@ -225,11 +221,10 @@ export function MyComponent() {
 
         {/* Neighbors — more in the collection */}
         <section className="mb-12">
-          <div className="mb-4 flex items-center gap-4">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold/60">
+          <div className="mb-4 flex items-center justify-between border-b border-gold/10 pb-2">
+            <h2 className="font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-gold/60">
               More in {effect.category}
             </h2>
-            <div className="brushstroke-divider flex-1" />
           </div>
           <div className="flex flex-wrap gap-3">
             {ALL_EFFECTS.filter(
@@ -240,7 +235,7 @@ export function MyComponent() {
                 <Link
                   key={e.slug}
                   href={`/effects/${e.slug}`}
-                  className="plaque rounded-full px-4 py-2 text-xs text-card-foreground/70 transition-colors hover:text-gold"
+                  className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-card-foreground/75 transition-all duration-300 hover:border-gold/30 hover:bg-gold/5 hover:text-gold active:scale-95 active:translate-y-[0.5px]"
                 >
                   {e.name}
                   {e.implemented && (
