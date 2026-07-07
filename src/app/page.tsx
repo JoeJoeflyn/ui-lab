@@ -26,8 +26,8 @@ export default function HomePage() {
       <div className="swirl-orb swirl-orb--indigo" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-7xl px-6 py-16 sm:py-20">
-        <section className="mb-12 text-center sm:mb-16">
-          <div className="mx-auto mb-5 w-fit rounded-full border border-gold/20 bg-gold/5 px-3.5 py-1 text-center font-mono text-[9px] uppercase tracking-[0.25em] text-gold/80 shadow-[0_4px_12px_rgba(197,168,128,0.06)]">
+        <section className="mb-14 text-center sm:mb-20">
+          <div className="mx-auto mb-4 w-fit rounded-full border border-gold/20 bg-gold/5 px-3.5 py-1 text-center font-mono text-[9px] uppercase tracking-[0.25em] text-gold/80">
             Gallery of GPU Shader Art
           </div>
 
@@ -38,11 +38,7 @@ export default function HomePage() {
             UI Lab
           </h1>
 
-          <div className="mx-auto mt-8 mb-6 flex items-center justify-center gap-3">
-            <span className="h-px w-10 bg-gradient-to-r from-transparent to-gold/30" />
-            <span className="h-1.5 w-1.5 rounded-full bg-gold/60" />
-            <span className="h-px w-10 bg-gradient-to-l from-transparent to-gold/30" />
-          </div>
+          <div className="mx-auto mt-6 mb-6 w-24 brushstroke-divider" />
 
           <p className="mx-auto max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             An exhibition of{" "}

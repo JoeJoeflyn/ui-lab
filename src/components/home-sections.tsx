@@ -163,9 +163,8 @@ export function HomeSections({
         <HomeSectionHeader
           title="Ant Text"
           description="1,500 ants with detailed sprites — body, legs, antennae — crawl across the canvas, wandering and stopping like a real colony. They converge to form words, scatter, and reform."
-          badge="auto-cycling"
-          badgeLabel=""
-          countClassName="text-[9px]"
+          badge={1500}
+          badgeLabel="ants"
         />
 
         <AntText />
